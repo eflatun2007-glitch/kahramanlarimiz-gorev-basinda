@@ -1,0 +1,6 @@
+{
+  "name": "Kahramanlarımız Görev Başında!",
+  "description": "4. sınıf Sosyal Bilgiler Millî Mücadele kahramanlarımızı Türkiye haritası üzerinde sürükle-bırak ile eşleştirme oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

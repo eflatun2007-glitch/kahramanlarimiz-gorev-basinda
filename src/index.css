@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-body);
+    background-color: #f3f6f9;
+    color: #1c2836;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle tactile animations (compositor-only) */
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px) rotate(-1.5deg); }
+  36% { transform: translateX(8px) rotate(1.5deg); }
+  54% { transform: translateX(-5px) rotate(-1deg); }
+  72% { transform: translateX(5px) rotate(1deg); }
+}
+
+@keyframes bubble-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes node-pop {
+  0% { transform: scale(0.7); opacity: 0.6; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes medal-shine {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes ring-expand {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.animate-card-shake {
+  animation: card-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-bubble-pop {
+  animation: bubble-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-node-pop {
+  animation: node-pop 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-medal-shine {
+  animation: medal-shine 2.8s ease-in-out infinite;
+}
+
+.animate-ring-expand {
+  animation: ring-expand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-shake,
+  .animate-bubble-pop,
+  .animate-node-pop,
+  .animate-medal-shine,
+  .animate-ring-expand {
+    animation: none !important;
+  }
+}
